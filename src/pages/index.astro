@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site, url, getProjects } from '../site';
+
+const projects = await getProjects();
+const contactLinks = site.contact.links.filter((link) => link.href || import.meta.env.DEV);
+---
+
+<Base>
+  <section class="hero dark" aria-labelledby="hero-title">
+    <div class="container hero-body">
+      <p class="label marker">{site.hero.category}</p>
+      <h1 id="hero-title">{site.hero.headline}<span class="accent">.</span></h1>
+      <div class="hero-footer">
+        <p>{site.hero.subtitle}</p>
+        <a class="arrow-link" href="#work">Explore selected work <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section light" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">01 / Work</p>
+        <h2 id="work-title">Selected Work</h2>
+      </div>
+
+      {projects.length > 0 ? (
+        <ul class="project-grid">
+          {projects.map((project) => (
+            <li>
+              <a class="card" href={url(`work/${project.id}/`)}>
+                <div class="card-media">
+                  <Image
+                    src={project.data.cover}
+                    alt={project.data.coverAlt}
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 48rem) 50vw, 100vw"
+                  />
+                </div>
+                <div class="card-meta label">
+                  <span>{project.data.category}</span>
+                  {project.data.draft && <span class="draft-badge">Draft</span>}
+                </div>
+                <h3>{project.data.title}</h3>
+                <p>{project.data.description}</p>
+                <span class="arrow-link">Explore case <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-note">Case studies will be published here.</p>
+      )}
+    </div>
+  </section>
+
+  <section id="about" class="section light" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">02 / About</p>
+        <h2 id="about-title">A little about me.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-bio">
+          {site.about.bio.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <dl class="about-details">
+          {site.about.details.map((detail) => (
+            <div>
+              <dt class="label">{detail.label}</dt>
+              {detail.items.map((item) => <dd>{item}</dd>)}
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section dark" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">03 / Contact</p>
+        <h2 id="contact-title">Let's connect.</h2>
+      </div>
+      <p class="contact-text">{site.contact.text}</p>
+      <ul class="contact-links">
+        {contactLinks.map((link) => (
+          <li>
+            {link.href ? (
+              <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                {link.label} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <span class="pending">{link.label} <span class="label">Not configured</span></span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
