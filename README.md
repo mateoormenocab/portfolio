@@ -32,10 +32,10 @@ Abre <http://localhost:4321>. Los cambios se ven al guardar.
 
 ## 3. Crear un nuevo case study
 
-1. Copia `src/content/projects/example-case-study.md` y renómbralo, por ejemplo `bitel-organic-growth.md`.
-   El nombre del archivo define la URL: `/work/bitel-organic-growth/`. Usa minúsculas y guiones.
-2. Crea una carpeta con el mismo nombre para sus imágenes: `src/content/projects/bitel-organic-growth/`.
-3. Edita el encabezado (frontmatter):
+1. Crea un archivo nuevo en `src/content/projects/`, por ejemplo `boost-crm.md` (o copia `tv360-organic-growth.md` como referencia).
+   El nombre del archivo define la URL: `/work/boost-crm/`. Usa minúsculas y guiones.
+2. Crea una carpeta con el mismo nombre para sus imágenes: `src/content/projects/boost-crm/`.
+3. Pega y edita este encabezado (frontmatter):
 
 ```yaml
 ---
@@ -43,8 +43,11 @@ title: Título del caso
 description: Una o dos frases sobre el problema y el objetivo.
 category: Marketing Analytics        # aparece sobre el título
 tags: [SQL, Customer Segmentation]   # opcional
-cover: ./bitel-organic-growth/cover.png
+cover: ./boost-crm/cover.png
 coverAlt: Descripción de la imagen de portada
+highlights:                          # opcional: 3–4 cifras clave bajo la descripción
+  - value: 4.15M
+    label: Qué mide la cifra y su periodo
 order: 1                             # menor número = aparece primero
 draft: true                          # true = borrador, false = publicado
 repository: https://github.com/...   # opcional
@@ -52,7 +55,7 @@ materials: https://...               # opcional (informe, dashboard, PDF…)
 ---
 ```
 
-4. Escribe el contenido en Markdown usando estos cuatro títulos (la numeración `01 /`, `02 /`… se añade sola):
+4. Escribe el contenido en Markdown. Cada título `##` se numera solo (`01 /`, `02 /`…); puedes usar los títulos que necesites. Estructura base sugerida:
 
 ```markdown
 ## Overview

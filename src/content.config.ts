@@ -14,6 +14,8 @@ const projects = defineCollection({
       tags: z.array(z.string()).default([]),
       cover: image(),
       coverAlt: z.string(),
+      // Optional key figures shown under the description (keep it to 3–4)
+      highlights: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
       order: z.number().default(100), // lower numbers appear first
       draft: z.boolean().default(true),
       repository: z.url().optional(),

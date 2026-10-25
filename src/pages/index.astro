@@ -5,16 +5,41 @@ import { site, url, getProjects } from '../site';
 
 const projects = await getProjects();
 const contactLinks = site.contact.links.filter((link) => link.href || import.meta.env.DEV);
+
+// Hero visual: a ribbon of wave lines with different amplitudes (they cross at nodes)
+// riding on a slower wave. Generated at build time (no client JS); the pattern repeats
+// every 800 units, so CSS slides it by 800 for a seamless loop.
+const LOOP = 800;
+function ribbon(lines: number, amplitude: number, drift: number, phase: number) {
+  return Array.from({ length: lines }, (_, i) => {
+    const a = -amplitude + ((2 * amplitude) / (lines - 1)) * i;
+    const points = [];
+    for (let x = 0; x <= 1600 + LOOP; x += 16) {
+      const t = (2 * Math.PI * x) / LOOP;
+      points.push(`${x} ${Math.round(220 + a * Math.sin(2 * t) + drift * Math.sin(t + phase))}`);
+    }
+    return `M${points.join('L')}`;
+  });
+}
+const waveA = ribbon(16, 95, 70, 0);
+const waveB = ribbon(7, 55, 95, 1.6);
 ---
 
 <Base>
   <section class="hero dark" aria-labelledby="hero-title">
-    <div class="container hero-body">
-      <p class="label marker">{site.hero.category}</p>
-      <h1 id="hero-title">{site.hero.headline}<span class="accent">.</span></h1>
-      <div class="hero-footer">
-        <p>{site.hero.subtitle}</p>
-        <a class="arrow-link" href="#work">Explore selected work <span aria-hidden="true">→</span></a>
+    <svg class="hero-visual" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g class="wave-b">{waveB.map((d) => <path d={d} />)}</g>
+      <g class="wave-a">
+        {waveA.map((d) => <path d={d} />)}
+      </g>
+    </svg>
+    <div class="container">
+      <div class="hero-body">
+        <p class="label marker">{site.hero.category}</p>
+        <h1 id="hero-title">{site.hero.headline}<span class="accent">.</span></h1>
+        <p class="hero-lead">{site.hero.lead}</p>
+        <p class="hero-text">{site.hero.text}</p>
+        <a class="button" href="#work">{site.hero.cta} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

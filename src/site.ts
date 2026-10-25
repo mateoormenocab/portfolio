@@ -9,10 +9,11 @@ export const site = {
     'Portfolio of Mateo Ormeño: marketing, growth and data analytics case studies.',
 
   hero: {
-    category: 'Marketing / Growth / Data Analytics',
-    headline: 'Finding signal in complexity',
-    subtitle:
-      'I use data to understand customers, identify growth opportunities, and inform better business decisions.',
+    category: 'Marketing / Business / Markets / Data',
+    headline: 'Finding signal in complexity', // the Copper period is added automatically
+    lead: "I'm curious about what makes customers choose, businesses grow, and markets move.",
+    text: 'I turn that curiosity into research, analysis, and better-informed decisions.',
+    cta: 'Explore my work',
   },
 
   about: {

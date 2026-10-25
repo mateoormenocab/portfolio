@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, description, category, tags, cover, coverAlt, repository, materials } = project.data;
+const { title, description, category, tags, cover, coverAlt, highlights, repository, materials } = project.data;
 const { Content } = await render(project);
 
 // End-of-page CTA adapts to the material available for this case.
@@ -48,6 +48,16 @@ const cta = repository
         <p class="label marker">{category}</p>
         <h1>{title}</h1>
         <p class="case-description">{description}</p>
+        {highlights.length > 0 && (
+          <dl class="highlights">
+            {highlights.map((item) => (
+              <div>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {tags.length > 0 && (
           <ul class="tags label" aria-label="Tags">
             {tags.map((tag) => <li>{tag}</li>)}
