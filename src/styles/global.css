@@ -564,13 +564,14 @@ a {
    Case study page
    ========================================================================== */
 
+/* Vertical gaps scale with screen height (svh) so the intro fits the first screen when possible */
 .case-header {
-  padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(1rem, 4svh, 2.5rem) clamp(3rem, 6vw, 5rem);
 }
 
 .back-link {
   display: inline-block;
-  margin-bottom: clamp(3rem, 8vw, 6rem);
+  margin-bottom: clamp(1.75rem, 6svh, 4rem);
   text-decoration: none;
   transition: color var(--duration) var(--ease);
 }
@@ -581,7 +582,7 @@ a {
 
 .case-header h1 {
   max-width: 18ch;
-  margin-top: 1.5rem;
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
   font-size: var(--text-2xl);
   font-weight: 500;
   line-height: 1;
@@ -589,8 +590,9 @@ a {
 }
 
 .case-description {
-  max-width: 40rem;
-  margin-top: 1.75rem;
+  max-width: 60rem; /* runs parallel to the title */
+  text-wrap: pretty; /* avoids a lone word on the last line */
+  margin-top: clamp(1.75rem, 5svh, 3.25rem);
   font-size: var(--text-lg);
   line-height: 1.5;
   color: var(--muted);
@@ -601,7 +603,7 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   gap: 1.5rem 2rem;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
@@ -609,6 +611,7 @@ a {
 .highlights div {
   display: flex;
   flex-direction: column-reverse; /* value above its label */
+  justify-content: flex-end; /* all values share one top line */
   gap: 0.5rem;
 }
 
@@ -630,7 +633,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 2rem;
+  margin-top: 2.875rem;
   padding: 0;
   list-style: none;
 }

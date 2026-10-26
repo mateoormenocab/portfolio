@@ -45,6 +45,7 @@ category: Marketing Analytics        # aparece sobre el título
 tags: [SQL, Customer Segmentation]   # opcional
 cover: ./boost-crm/cover.png
 coverAlt: Descripción de la imagen de portada
+showCoverOnPage: false               # opcional: oculta la portada dentro del case study (sigue en la tarjeta)
 highlights:                          # opcional: 3–4 cifras clave bajo la descripción
   - value: 4.15M
     label: Qué mide la cifra y su periodo

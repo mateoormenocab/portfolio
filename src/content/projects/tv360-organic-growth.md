@@ -1,19 +1,20 @@
 ---
-title: TV360 by Bitel — Turning Local Content into Organic Growth
-description: How TV360 by Bitel reached 4.15M organic TikTok views — and what the data revealed about local content, engagement, and audience growth.
+title: TV360 by Bitel - Growing on TikTok
+description: How a locally focused content strategy helped TV360 by Bitel, a streaming platform, build organic reach on TikTok. The analysis covers 58 organic posts that generated 4.15M views between January and March 2025, alongside 80.9% growth in account followers from December to March.
 category: Marketing & Growth Analytics
 tags: [TikTok, Organic Growth, Content Strategy, Competitive Research, Python]
 cover: ./tv360-organic-growth/cover.svg
-coverAlt: TV360 by Bitel and TikTok logos above the headline result, 4.15M organic TikTok views from January to March 2025, with +80.9% account follower growth from December 2024 to March 2025.
+showCoverOnPage: false
+coverAlt: Bar chart of TV360 by Bitel's total TikTok followers (account level), from 9.7K in December 2024 to 13.9K in January, 15.4K in February and 17.6K in March 2025, a net increase of 80.9%.
 highlights:
   - value: 4.15M
     label: Organic TikTok views, Jan–Mar 2025
+  - value: +80.9%
+    label: Account followers growth, Dec 2024 → Mar 2025 (all account activity)
   - value: 72%
     label: Of organic views came from Peruvian series clips
   - value: 7.3% vs 3.5%
     label: Median engagement, Peruvian series vs. other organic posts
-  - value: +80.9%
-    label: Account followers, Dec 2024 → Mar 2025 (all account activity)
 order: 1
 draft: true
 materials: https://docs.google.com/spreadsheets/d/1i_yfnWEfMTMbnEe857XRcEaQJKxEeHBrZFB_VUPHrlU/edit?usp=sharing
