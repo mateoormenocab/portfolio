@@ -1,12 +1,11 @@
 # Builds the site and publishes it to GitHub Pages.
 # Requires Settings → Pages → Source: "GitHub Actions".
-# For now it only runs manually (Actions tab → Run workflow). To deploy on every
-# push once the site is public, uncomment the `push` trigger below.
+# Runs on every push to main and can also be started manually (Actions tab → Run workflow).
 name: Deploy to GitHub Pages
 
 on:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

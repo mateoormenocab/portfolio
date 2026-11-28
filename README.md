@@ -1,5 +1,16 @@
 # Mateo Ormeño — Portfolio
 
+Personal portfolio built with [Astro](https://astro.build): a static site with six case studies in marketing analytics, business analytics and quantitative finance. Live site (GitHub Pages): <https://mateoormenocab.github.io/portfolio/>.
+
+Related repositories (analysis code and data):
+
+- `tv360-tiktok-analytics`: notebooks behind *Data-Driven Organic Growth on TikTok*.
+- `quant-research-pipeline`: the three notebooks behind the quantitative finance case studies.
+
+The sections below are the maintenance guide (in Spanish).
+
+---
+
 Portafolio personal construido con [Astro](https://astro.build). Sitio 100 % estático: sin backend, sin CMS y sin JavaScript en el navegador.
 
 ## 1. Instalar y ejecutar en local
@@ -49,14 +60,17 @@ showCoverOnPage: false               # opcional: oculta la portada dentro del ca
 highlights:                          # opcional: 3–4 cifras clave bajo la descripción
   - value: 4.15M
     label: Qué mide la cifra y su periodo
-order: 1                             # menor número = aparece primero
+group: business-marketing            # business-marketing | finance: subsección de Selected Work
+order: 1                             # menor número = aparece primero (dentro de su grupo)
 draft: true                          # true = borrador, false = publicado
 repository: https://github.com/...   # opcional
+repositoryLabel: Python notebooks on GitHub  # opcional: texto del botón; sin `repository` se muestra como texto gris sin enlace
 materials: https://...               # opcional (informe, dashboard, PDF…)
+materialsLabel: Google Sheets dashboard  # opcional: texto del botón
 ---
 ```
 
-4. Escribe el contenido en Markdown. Cada título `##` se numera solo (`01 /`, `02 /`…); puedes usar los títulos que necesites. Estructura base sugerida:
+4. Escribe el contenido en Markdown. Cada título `##` se numera solo (`01 /`, `02 /`…); puedes usar los títulos que necesites. Un `###` (por ejemplo `### Finding 01`) se muestra como etiqueta pequeña, y una línea solo en *cursiva* como nota en mono. Estructura base sugerida:
 
 ```markdown
 ## Overview
@@ -67,6 +81,23 @@ materials: https://...               # opcional (informe, dashboard, PDF…)
 
 Guía editorial: 400–600 palabras, 2–3 visualizaciones reales, nada de cifras o resultados inventados.
 
+**Secciones a dos columnas** (texto a la izquierda, tabla o gráfico a la derecha; en móvil se apilan). Escribe el HTML sin sangría y deja líneas en blanco alrededor del Markdown de cada columna:
+
+```markdown
+<div class="split">
+<div>
+
+Texto de la sección…
+
+</div>
+<div>
+
+![Texto alternativo que describe la conclusión del gráfico](./mi-caso/grafico.png)
+
+</div>
+</div>
+```
+
 **CTA final:** se adapta solo. Si hay `repository` enlaza a GitHub; si solo hay `materials`, enlaza a ellos; si no hay ninguno, invita a contactar o volver a Selected Work.
 
 No hay que tocar la Home ni ningún componente: la tarjeta aparece automáticamente en Selected Work.
@@ -74,7 +105,7 @@ No hay que tocar la Home ni ningún componente: la tarjeta aparece automáticame
 ## 4. Añadir imágenes
 
 - Guarda las imágenes en la carpeta del caso (`src/content/projects/<caso>/`). Formatos: `.png`, `.jpg`, `.webp`, `.svg`.
-- Portada: campo `cover` (se muestra en proporción 16:9, idealmente 1600×900 px o mayor).
+- Portada: campo `cover`, en formato **16:5** (por ejemplo 1600×500 px o mayor). Se muestra con esa proporción en la tarjeta de la Home y en la página del caso; otras proporciones se recortan.
 - Dentro del texto: `![Descripción de la imagen](./<caso>/grafico.png)`
 - Pie de figura opcional: una línea en *cursiva* justo debajo de la imagen.
 - Astro optimiza y redimensiona las imágenes automáticamente al hacer el build.

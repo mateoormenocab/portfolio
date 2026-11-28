@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="575" viewBox="0 0 1600 575">
+  <!-- Card cover: project 3, candlesticks with buy and sell markers. Schematic graphic, not a result. -->
+  <rect width="1600" height="575" fill="#101213"/>
+  <g transform="translate(0 37.5)">
+  <text x="84" y="305" fill="#c5795f" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="270" font-weight="500" letter-spacing="-12">03</text>
+  <text x="92" y="385" fill="#868d8b" font-family="'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace" font-size="44" letter-spacing="7">SIGNALS ON CHART</text>
+  <g>
+    <line x1="664" y1="269" x2="664" y2="334" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="654" y="309" width="20" height="4" fill="#2a9d8f"/>
+    <line x1="696" y1="216" x2="696" y2="347" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="686" y="240" width="20" height="69" fill="#2a9d8f"/>
+    <line x1="728" y1="203" x2="728" y2="291" stroke="#5a615f" stroke-width="3"/>
+    <rect x="718" y="240" width="20" height="25" fill="#5a615f"/>
+    <line x1="760" y1="195" x2="760" y2="302" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="750" y="224" width="20" height="41" fill="#2a9d8f"/>
+    <line x1="792" y1="194" x2="792" y2="304" stroke="#5a615f" stroke-width="3"/>
+    <rect x="782" y="224" width="20" height="54" fill="#5a615f"/>
+    <line x1="824" y1="222" x2="824" y2="309" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="814" y="259" width="20" height="19" fill="#2a9d8f"/>
+    <line x1="856" y1="235" x2="856" y2="361" stroke="#5a615f" stroke-width="3"/>
+    <rect x="846" y="259" width="20" height="67" fill="#5a615f"/>
+    <line x1="888" y1="266" x2="888" y2="350" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="878" y="307" width="20" height="19" fill="#2a9d8f"/>
+    <line x1="920" y1="284" x2="920" y2="403" stroke="#5a615f" stroke-width="3"/>
+    <rect x="910" y="307" width="20" height="56" fill="#5a615f"/>
+    <line x1="952" y1="283" x2="952" y2="388" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="942" y="322" width="20" height="41" fill="#2a9d8f"/>
+    <line x1="984" y1="294" x2="984" y2="391" stroke="#5a615f" stroke-width="3"/>
+    <rect x="974" y="322" width="20" height="29" fill="#5a615f"/>
+    <line x1="1016" y1="251" x2="1016" y2="377" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1006" y="284" width="20" height="68" fill="#2a9d8f"/>
+    <line x1="1048" y1="247" x2="1048" y2="324" stroke="#5a615f" stroke-width="3"/>
+    <rect x="1038" y="284" width="20" height="7" fill="#5a615f"/>
+    <line x1="1080" y1="185" x2="1080" y2="324" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1070" y="211" width="20" height="80" fill="#2a9d8f"/>
+    <line x1="1112" y1="169" x2="1112" y2="243" stroke="#5a615f" stroke-width="3"/>
+    <rect x="1102" y="211" width="20" height="6" fill="#5a615f"/>
+    <line x1="1144" y1="126" x2="1144" y2="257" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1134" y="150" width="20" height="67" fill="#2a9d8f"/>
+    <line x1="1176" y1="109" x2="1176" y2="201" stroke="#5a615f" stroke-width="3"/>
+    <rect x="1166" y="150" width="20" height="28" fill="#5a615f"/>
+    <line x1="1208" y1="114" x2="1208" y2="219" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1198" y="141" width="20" height="36" fill="#2a9d8f"/>
+    <line x1="1240" y1="107" x2="1240" y2="225" stroke="#5a615f" stroke-width="3"/>
+    <rect x="1230" y="141" width="20" height="58" fill="#5a615f"/>
+    <line x1="1272" y1="155" x2="1272" y2="235" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1262" y="190" width="20" height="9" fill="#2a9d8f"/>
+    <line x1="1304" y1="163" x2="1304" y2="295" stroke="#5a615f" stroke-width="3"/>
+    <rect x="1294" y="190" width="20" height="73" fill="#5a615f"/>
+    <line x1="1336" y1="218" x2="1336" y2="291" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1326" y="258" width="20" height="4" fill="#2a9d8f"/>
+    <line x1="1368" y1="235" x2="1368" y2="359" stroke="#5a615f" stroke-width="3"/>
+    <rect x="1358" y="258" width="20" height="60" fill="#5a615f"/>
+    <line x1="1400" y1="252" x2="1400" y2="342" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1390" y="293" width="20" height="26" fill="#2a9d8f"/>
+    <line x1="1432" y1="268" x2="1432" y2="361" stroke="#5a615f" stroke-width="3"/>
+    <rect x="1422" y="293" width="20" height="26" fill="#5a615f"/>
+    <line x1="1464" y1="223" x2="1464" y2="344" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1454" y="259" width="20" height="60" fill="#2a9d8f"/>
+    <line x1="1496" y1="217" x2="1496" y2="296" stroke="#2a9d8f" stroke-width="3"/>
+    <rect x="1486" y="249" width="20" height="10" fill="#2a9d8f"/>
+    <polyline points="664 309 696 274 728 271 760 259 792 263 824 253 856 271 888 279 920 307 952 316 984 334 1016 325 1048 322 1080 292 1112 270 1144 230 1176 209 1208 179 1240 177 1272 172 1304 194 1336 210 1368 246 1400 264 1432 290 1464 290 1496 288" fill="none" stroke="#868d8b" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <path d="M824 321 L841 353 L807 353 Z" fill="#c5795f"/>
+    <path d="M952 271 L969 239 L935 239 Z" fill="none" stroke="#c5795f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M1112 255 L1129 287 L1095 287 Z" fill="#c5795f"/>
+    <path d="M1240 95 L1257 63 L1223 63 Z" fill="none" stroke="#c5795f" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M1368 371 L1385 403 L1351 403 Z" fill="#c5795f"/>
+    <path d="M1464 211 L1481 179 L1447 179 Z" fill="none" stroke="#c5795f" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

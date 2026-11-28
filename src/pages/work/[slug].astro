@@ -11,34 +11,61 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, description, category, tags, cover, coverAlt, showCoverOnPage, highlights, repository, materials } =
-  project.data;
+const {
+  title,
+  description,
+  category,
+  tags,
+  cover,
+  coverAlt,
+  showCoverOnPage,
+  highlights,
+  repository,
+  repositoryLabel,
+  materials,
+  materialsLabel,
+  report,
+  reportLabel,
+  links,
+  next,
+} = project.data;
 const { Content } = await render(project);
 
 // End-of-page CTA adapts to the material available for this case.
-const cta = repository
-  ? {
-      title: 'Want to go deeper?',
-      text: 'The full methodology, code and supporting materials are available here.',
-      links: [
-        { label: 'Open GitHub repository', href: repository, external: true },
-        ...(materials ? [{ label: 'View supporting materials', href: materials, external: true }] : []),
+// A `repositoryLabel` without a `repository` URL is listed as plain text (not linked yet).
+type Resource = { label: string; href?: string; external: boolean };
+const resources: Resource[] = [];
+if (report) resources.push({ label: reportLabel, href: url(report), external: true });
+if (repository) {
+  resources.push({ label: repositoryLabel ?? 'Open GitHub repository', href: repository, external: true });
+} else if (repositoryLabel) {
+  resources.push({ label: repositoryLabel, external: true });
+}
+if (materials) resources.push({ label: materialsLabel, href: materials, external: true });
+for (const link of links) resources.push({ label: link.label, href: link.url, external: true });
+
+// Next case in a series: linked when that case is published, otherwise shown as coming soon.
+const nextExists = next ? (await getProjects()).some((p) => p.id === next.slug) : false;
+const nextHref = next && nextExists ? url(`work/${next.slug}/`) : undefined;
+
+// Every case ends with "Want to go deeper?". Linked materials are listed when the case has them;
+// otherwise the pending items (if any) are shown as plain text, followed by the contact links.
+const hasLinkedResources = resources.some((resource) => resource.href);
+const cta = {
+  title: 'Want to go deeper?',
+  text: hasLinkedResources
+    ? repository
+      ? 'The full methodology, code and supporting materials are available here.'
+      : 'Supporting materials for this case are available here.'
+    : 'Happy to walk through the analysis and the decisions behind it.',
+  links: hasLinkedResources
+    ? resources
+    : [
+        ...resources,
+        { label: 'Get in touch', href: url('#contact'), external: false },
+        { label: 'Back to selected work', href: url('#work'), external: false },
       ],
-    }
-  : materials
-    ? {
-        title: 'Want to go deeper?',
-        text: 'Supporting materials for this case are available here.',
-        links: [{ label: 'View supporting materials', href: materials, external: true }],
-      }
-    : {
-        title: 'Interested in this work?',
-        text: 'Happy to walk through the analysis and the decisions behind it.',
-        links: [
-          { label: 'Get in touch', href: url('#contact'), external: false },
-          { label: 'Back to selected work', href: url('#work'), external: false },
-        ],
-      };
+};
 ---
 
 <Base title={title} description={description}>
@@ -77,27 +104,55 @@ const cta = repository
 
     <div class="case-body light">
       <div class="container">
-        <div class="prose">
+        <div class="prose" data-case={project.id}>
           <Content />
         </div>
+
+        {next && (
+          <nav class="next-case" aria-label="Next project">
+            <span class="label">Next project</span>
+            {nextHref ? (
+              <a class="arrow-link" href={nextHref}>{next.label} <span aria-hidden="true">→</span></a>
+            ) : (
+              <span class="arrow-link is-pending">{next.label} (coming soon)</span>
+            )}
+          </nav>
+        )}
 
         <aside class="final-cta" aria-labelledby="cta-title">
           <h2 id="cta-title">{cta.title}</h2>
           <p>{cta.text}</p>
           <div class="final-cta-links">
-            {cta.links.map((link) => (
-              <a
-                class="arrow-link"
-                href={link.href}
-                target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener' : undefined}
-              >
-                {link.label} <span aria-hidden="true">→</span>
-              </a>
-            ))}
+            {cta.links.map((link) =>
+              link.href ? (
+                <a
+                  class="arrow-link"
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener' : undefined}
+                >
+                  {link.label} <span aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <span class="arrow-link is-pending">{link.label}</span>
+              ),
+            )}
           </div>
         </aside>
       </div>
     </div>
   </article>
 </Base>
+
+<style>
+  .next-case {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-block: 3rem 1.5rem;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--line);
+  }
+</style>

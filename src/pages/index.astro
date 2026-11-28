@@ -1,9 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { site, url, getProjects } from '../site';
+import { site, url, getProjects, workGroups } from '../site';
 
 const projects = await getProjects();
+// Selected Work: one subsection per group, skipping groups without cases
+const groups = workGroups
+  .map((group) => ({ ...group, projects: projects.filter((project) => project.data.group === group.id) }))
+  .filter((group) => group.projects.length > 0);
 const contactLinks = site.contact.links.filter((link) => link.href || import.meta.env.DEV);
 
 // Hero visual: a ribbon of wave lines with different amplitudes (they cross at nodes)
@@ -51,30 +55,37 @@ const waveB = ribbon(7, 55, 95, 1.6);
         <h2 id="work-title">Selected Work</h2>
       </div>
 
-      {projects.length > 0 ? (
-        <ul class="project-grid">
-          {projects.map((project) => (
-            <li>
-              <a class="card" href={url(`work/${project.id}/`)}>
-                <div class="card-media">
-                  <Image
-                    src={project.data.cover}
-                    alt={project.data.coverAlt}
-                    widths={[480, 800, 1200]}
-                    sizes="(min-width: 48rem) 50vw, 100vw"
-                  />
-                </div>
-                <div class="card-meta label">
-                  <span>{project.data.category}</span>
-                  {project.data.draft && <span class="draft-badge">Draft</span>}
-                </div>
-                <h3>{project.data.title}</h3>
-                <p>{project.data.description}</p>
-                <span class="arrow-link">Explore case <span aria-hidden="true">→</span></span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      {groups.length > 0 ? (
+        groups.map((group) => (
+          <div class="project-group" data-group={group.id}>
+            <div class="group-head">
+              <h3 class="group-title">{group.title}</h3>
+              {group.description && <p class="group-description">{group.description}</p>}
+            </div>
+            <ul class={group.columns === 3 ? 'project-grid is-three' : 'project-grid'}>
+              {group.projects.map((project) => (
+                <li>
+                  <a class="card" href={url(`work/${project.id}/`)}>
+                    <div class="card-media">
+                      <Image
+                        src={project.data.cover}
+                        alt={project.data.coverAlt}
+                        widths={[480, 800, 1200]}
+                        sizes={group.columns === 3 ? '(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw' : '(min-width: 48rem) 50vw, 100vw'}
+                      />
+                    </div>
+                    <div class="card-meta label">
+                      <span>{project.data.category}</span>
+                    </div>
+                    <h3>{project.data.title}</h3>
+                    <p>{project.data.description}</p>
+                    <span class="arrow-link">Explore case <span aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
       ) : (
         <p class="empty-note">Case studies will be published here.</p>
       )}
@@ -89,11 +100,11 @@ const waveB = ribbon(7, 55, 95, 1.6);
       </div>
       <div class="about-grid">
         <div class="about-bio">
-          {site.about.bio.map((paragraph) => <p>{paragraph}</p>)}
+          {site.about.bio.map((paragraph) => <p set:html={paragraph.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}
         </div>
         <dl class="about-details">
           {site.about.details.map((detail) => (
-            <div>
+            <div class={'columns' in detail && detail.columns === 2 ? 'is-two-columns' : undefined}>
               <dt class="label">{detail.label}</dt>
               {detail.items.map((item) => <dd>{item}</dd>)}
             </div>

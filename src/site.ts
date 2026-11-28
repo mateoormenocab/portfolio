@@ -17,13 +17,34 @@ export const site = {
   },
 
   about: {
+    // **double asterisks** mark bold terms
     bio: [
-      "I'm a communications graduate with a background in digital marketing and a growing specialization in data and business analytics.",
-      'My interests lie at the intersection of strategy, customer behavior, and quantitative research. I enjoy using structured analysis to understand complex problems and develop practical, data-informed solutions.',
+      "I'm a communications graduate with professional experience in **digital marketing, growth analytics, trading, data management and process automation**. What ties these experiences together is my curiosity about how things work, what drives results, and how data can help us make better decisions.",
+      "I enjoy working on problems that require both **business thinking and technical skills**, from understanding customer behavior and improving marketing performance to building research tools, designing relational databases and automating business processes. I'm particularly interested in roles where I can **turn data into meaningful insights and practical business solutions**.",
     ],
     details: [
-      { label: 'Background', items: ['Communications — Universidad de Lima'] },
-      { label: 'Focus Areas', items: ['Marketing & Growth', 'Business & Data Analytics'] },
+      { label: 'Background', items: ['Communications — Universidad de Lima', 'Graduated in the top third of my class.'] },
+      {
+        label: 'Focus Areas',
+        items: [
+          'Marketing & Growth Analytics',
+          'Business & Data Analytics',
+          'Data Management & Process Automation',
+        ],
+      },
+      {
+        label: 'Technical Skills',
+        columns: 2, // two columns of items on wide screens
+        items: [
+          'Python · Pandas · Jupyter',
+          'SQL · PostgreSQL',
+          'Excel · Power BI',
+          'Google Ads · Meta Ads',
+          'Backtesting · Statistical Analysis',
+          'Google Apps Script · APIs',
+        ],
+      },
+      { label: 'Languages', items: ['Spanish — Native', 'English — Advanced'] },
     ],
   },
 
@@ -38,6 +59,18 @@ export const site = {
     ],
   },
 };
+
+// Selected Work is split into these groups, in this order. A case picks one with `group` in its Markdown.
+export const workGroups = [
+  { id: 'business-marketing', title: 'Business & Marketing', description: '', columns: 3 },
+  {
+    id: 'finance',
+    title: 'Quantitative Finance Research',
+    columns: 3, // cards per row on wide screens
+    description:
+      'A three-stage research pipeline built at Technotankers: find, combine and export trading strategies.',
+  },
+] as const;
 
 // Prefixes internal paths with the configured `base` (needed on GitHub Pages
 // project sites, e.g. username.github.io/repository/).
